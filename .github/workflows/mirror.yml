@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Mirror
         run: |
           git push --force --prune https://x-access-token:${{ secrets.MIRROR_TOKEN }}@github.com/TectorAML/${{ github.event.repository.name }}.git "+refs/heads/*:refs/heads/*" "+refs/tags/*:refs/tags/*"
