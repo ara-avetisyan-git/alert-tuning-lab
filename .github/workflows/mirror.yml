@@ -1,0 +1,17 @@
+name: Mirror to TectorAML
+on:
+  push:
+  delete:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mirror:
+    if: github.repository_owner == 'ara-avetisyan-git'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror
+        run: |
+          git clone --bare https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git src.git
+          cd src.git
+          git push --mirror https://x-access-token:${{ secrets.MIRROR_TOKEN }}@github.com/TectorAML/${{ github.event.repository.name }}.git
